@@ -1,10 +1,10 @@
-**[Trustpilot Reviews Scraper](https://apify.com/dz_omar/trustpilot-reviews-scraper?fpr=smcx63)** is a **free** tool that exports **Trustpilot reviews** for any company — star rating, full text, dates, the **company's reply**, reviewer name, country and review count, and verification labels — **without logging in**. Paste a Trustpilot link, a company website such as `apify.com`, or just a brand name, and press Start.
+**[Trustpilot Reviews Scraper](https://apify.com/dz_omar/trustpilot-reviews-scraper?fpr=smcx63)** exports **Trustpilot reviews** for any company — star rating, full text, dates, the **company's reply**, reviewer name, country and review count, and verification labels — **without logging in**. Paste a Trustpilot link, a company website such as `apify.com`, or just a brand name, and press Start.
 
-Perfect for **brand and reputation managers**, **customer-experience and product teams**, **market researchers** and **agencies** who need complete, dependable review data for sentiment analysis, competitor research and reputation monitoring — without copying pages by hand and without paying per review.
+Perfect for **brand and reputation managers**, **customer-experience and product teams**, **market researchers** and **agencies** who need complete, dependable review data for sentiment analysis, competitor research and reputation monitoring — without copying pages by hand.
 
 ## What does Trustpilot Reviews Scraper do?
 
-- **Free to use** — no per-review or per-company charges; a run only uses your own Apify platform credits.
+- **Pay per result** — a small price per review and per company profile delivered, plus a run start. Platform usage (compute and proxy) is included.
 - **One simple input** — Trustpilot links (any country site), company websites or brand names, one per line. Reviewer profile links work too.
 - **The same filters as Trustpilot** — rating, verified, replies, date posted, top mentions, search by keyword and language, exactly like the "Filter by" panel on a company page.
 - **Deep coverage for large companies** — reads a company's review history in depth, combines everything without duplicates, and reports how many of the matching reviews were read (for example 800 of 834).
@@ -37,11 +37,17 @@ Running it on Apify gives you **API access**, **scheduling**, **monitoring** and
 
 ## How much does it cost to scrape Trustpilot reviews?
 
-**The Actor is free.** There is no charge per review, per company or per run. A run only uses Apify platform usage (compute and proxy) from your own account, and Apify's free plan includes monthly platform credits to cover it.
+The Actor uses **pay-per-event pricing**: you pay for the results delivered to your dataset, and the platform usage (compute and proxy) is included. The **Pricing** tab shows the current prices for your Apify plan and the date they apply from.
 
-- In our tests, **1,000 reviews used about $0.02–0.04** of platform usage; 50 reviews used about $0.002.
-- Every run uses a proxy. If Trustpilot refuses the standard proxy, a run can switch to a residential proxy, which uses more credits for that run.
-- Start with **Maximum reviews per company** set to `50` to see the usage of your own inputs.
+| Event | When it is charged |
+|---|---|
+| **Review** | once per review delivered to your dataset (lower prices on higher Apify plans) |
+| **Company profile** | once per company row |
+| **Run start** | once per run |
+
+- Reviews that are filtered out, duplicates and notice rows are never charged.
+- Set the run's **Maximum cost per run** to cap what a run may spend; the run stops cleanly at that limit and keeps everything delivered.
+- Start with **Maximum reviews per company** set to `50` to see what your own inputs return.
 
 ## Input and output examples
 
@@ -140,8 +146,8 @@ Every row has `_meta.type`: `review`, `company`, or a notice (`not_found`, `empt
 
 ## FAQ
 
-### Is it really free?
-Yes. The Actor itself costs nothing; a run only uses your Apify platform credits (compute and proxy), which Apify's free plan includes every month.
+### How can I keep the cost down?
+Set **Maximum reviews per company**, use the filters (rating, date posted, language, top mentions) so only the reviews you need are delivered, and set the run's **Maximum cost per run**. You are charged only for what is delivered.
 
 ### Do I need a Trustpilot account or cookies?
 No. It reads only what any visitor sees on trustpilot.com without signing in.
@@ -180,7 +186,7 @@ See below, or open an issue on the Actor's Issues tab.
 
 Compact reference for AI assistants calling this Actor through the [Apify MCP server](https://mcp.apify.com) or the Apify API (Actor: `dz_omar/trustpilot-reviews-scraper`).
 
-**Purpose:** exports public Trustpilot reviews for companies, brands or reviewer profiles — one dataset row per review, plus one company row per company. Free to use (platform usage only).
+**Purpose:** exports public Trustpilot reviews for companies, brands or reviewer profiles — one dataset row per review, plus one company row per company. Priced per review and per company profile delivered (see Pricing).
 
 **Minimal input:**
 
